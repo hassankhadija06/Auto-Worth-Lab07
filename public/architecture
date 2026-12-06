@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 275" width="100%">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0C8A7B" />
+    </marker>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F" />
+    </marker>
+  </defs>
+
+  
+  <rect width="920" height="275" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.5" />
+
+  
+  <rect x="24" y="78" width="216" height="116" rx="10" fill="#161B22" stroke="#0C8A7B" stroke-width="2" />
+  <rect x="24" y="78" width="216" height="32" rx="10" fill="#0C8A7B" />
+  <rect x="24" y="98" width="216" height="12" fill="#0C8A7B" />
+  <text x="132" y="99" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vercel Edge CDN</text>
+  <text x="132" y="132" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#7CC6FE" text-anchor="middle">public/*.glb</text>
+  <text x="132" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#C9D1D9" text-anchor="middle">6 x 3D Car Models</text>
+  <text x="132" y="173" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8B949E" text-anchor="middle">Zero serverless bloat</text>
+
+  
+  <rect x="344" y="56" width="232" height="160" rx="10" fill="#161B22" stroke="#7CC6FE" stroke-width="2" />
+  <rect x="344" y="56" width="232" height="34" rx="10" fill="#1F3A60" />
+  <rect x="344" y="78" width="232" height="12" fill="#1F3A60" />
+  <text x="460" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Browser App (index.html)</text>
+  <text x="460" y="114" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#7CC6FE" text-anchor="middle">360° 3D WebGL Turntable</text>
+  <text x="460" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#C9D1D9" text-anchor="middle">Google model-viewer + Camera Presets</text>
+  <line x1="364" y1="148" x2="556" y2="148" stroke="#30363D" stroke-width="1" />
+  <text x="460" y="168" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#56D364" text-anchor="middle">Live Market Valuation UI</text>
+  <text x="460" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#C9D1D9" text-anchor="middle">Model Pills · Sliders · ±1.24L Range</text>
+
+  
+  <rect x="680" y="24" width="216" height="114" rx="10" fill="#161B22" stroke="#0C8A7B" stroke-width="2" />
+  <rect x="680" y="24" width="216" height="32" rx="10" fill="#0C8A7B" />
+  <rect x="680" y="44" width="216" height="12" fill="#0C8A7B" />
+  <text x="788" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">FastAPI Backend (main.py)</text>
+  <text x="788" y="77" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#7CC6FE" text-anchor="middle">POST /predict · GET /options</text>
+  <text x="788" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#C9D1D9" text-anchor="middle">Pydantic Input Validation</text>
+  <text x="788" y="118" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8B949E" text-anchor="middle">Range &amp; Buyer Caution Engine</text>
+
+  
+  <rect x="680" y="176" width="216" height="76" rx="10" fill="#161B22" stroke="#58A6FF" stroke-width="1.5" />
+  <text x="788" y="201" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Saved ML Artifact</text>
+  <text x="788" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#7CC6FE" text-anchor="middle">car_price_model.joblib</text>
+  <text x="788" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8B949E" text-anchor="middle">LinearRegression · R² = 0.90</text>
+
+  
+  <line x1="242" y1="136" x2="338" y2="136" stroke="#0C8A7B" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <text x="291" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#7CC6FE" text-anchor="middle">1. 3D .glb</text>
+
+  
+  <line x1="578" y1="74" x2="674" y2="74" stroke="#58A6FF" stroke-width="2" marker-end="url(#arrow-navy)" />
+  <text x="628" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#C9D1D9" text-anchor="middle">2. Car specs</text>
+
+  
+  <line x1="788" y1="174" x2="788" y2="144" stroke="#0C8A7B" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <text x="844" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#8B949E" text-anchor="middle">3. Startup load</text>
+
+  
+  <line x1="676" y1="106" x2="582" y2="106" stroke="#0C8A7B" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <text x="628" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#56D364" text-anchor="middle">4. Price + Range</text>
+</svg>
