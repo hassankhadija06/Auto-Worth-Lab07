@@ -483,7 +483,14 @@
       display: grid;
       grid-template-columns: 1fr 116px;
       gap: 1.35rem;
-      align-items: center;
+      align-items: start;
+    }
+
+    .slider-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.55rem;
     }
 
     .underline-input-wrap {
@@ -526,6 +533,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
+      margin: 0;
       height: 4px;
       background: var(--beige);
       outline: none;
@@ -563,11 +571,12 @@
     .range-ticks {
       display: flex;
       justify-content: space-between;
+      width: 100%;
       font-family: var(--font-num);
-      font-size: 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--navy-68);
       font-variant-numeric: tabular-nums;
-      margin-top: -0.2rem;
     }
 
     /* Full-Width Two-Tab Fuel Toggle */
@@ -1062,7 +1071,13 @@
             <span id="ageBadge" class="field-live-val">Age: 4 yrs</span>
           </div>
           <div class="slider-input-row">
-            <input type="range" id="yearRange" min="2005" max="2018" step="1" value="2016" />
+            <div class="slider-col">
+              <input type="range" id="yearRange" min="2005" max="2018" step="1" value="2016" />
+              <div class="range-ticks">
+                <span id="yearMinTick">2005</span>
+                <span id="yearMaxTick">2018</span>
+              </div>
+            </div>
             <div class="underline-input-wrap">
               <input
                 type="number"
@@ -1077,11 +1092,6 @@
               <span class="underline-suffix">YR</span>
             </div>
           </div>
-          <div class="range-ticks">
-            <span id="yearMinTick">2005</span>
-            <span>2011</span>
-            <span id="yearMaxTick">2018</span>
-          </div>
         </div>
 
         <!-- 3. KMs Driven (1,000 - 300,000) -->
@@ -1091,7 +1101,13 @@
             <span id="kmsFormattedLabel" class="field-live-val">60,000 km</span>
           </div>
           <div class="slider-input-row">
-            <input type="range" id="kmsRange" min="1000" max="300000" step="1000" value="60000" />
+            <div class="slider-col">
+              <input type="range" id="kmsRange" min="1000" max="300000" step="1000" value="60000" />
+              <div class="range-ticks">
+                <span id="kmsMinTick">1,000 km</span>
+                <span id="kmsMaxTick">300,000 km</span>
+              </div>
+            </div>
             <div class="underline-input-wrap">
               <input
                 type="number"
@@ -1106,11 +1122,6 @@
               />
               <span class="underline-suffix">KM</span>
             </div>
-          </div>
-          <div class="range-ticks">
-            <span id="kmsMinTick">1,000 km</span>
-            <span>150,000 km</span>
-            <span id="kmsMaxTick">300,000 km</span>
           </div>
         </div>
 
