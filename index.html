@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoWorth — Pakistan Used Car Price Predictor</title>
+
+  <!-- Google Fonts: Fraunces (Display), Plus Jakarta Sans (UI/Body), Space Grotesk (Tabular Numerics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Google <model-viewer> for True 360° Interactive 3D Car Turntable -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      /* 5-Color Editorial Palette */
+      --navy: #0F1E36;
+      --beige: #EDE8DF;
+      --white: #FFFFFF;
+      --teal: #0C8A7B;
+      --sky: #7CC6FE;
+      --sky-soft: #B8D8E8;
+
+      /* Structural Hairlines & Subtle States */
+      --navy-12: rgba(15, 30, 54, 0.12);
+      --navy-24: rgba(15, 30, 54, 0.24);
+      --navy-68: rgba(15, 30, 54, 0.68);
+      --white-16: rgba(255, 255, 255, 0.16);
+      --white-78: rgba(255, 255, 255, 0.78);
+
+      /* Typography */
+      --font-display: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-num: "Space Grotesk", "Plus Jakarta Sans", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--navy);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--white);
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       BAND 1: MINIMALIST NAVIGATION & ATMOSPHERIC HERO (SKY BLUE)
+       ========================================================= */
+    .hero-band {
+      width: 100%;
+      background: linear-gradient(155deg, var(--sky-soft) 0%, #D4EAF7 52%, var(--sky) 100%);
+      color: var(--navy);
+      border-bottom: 1px solid var(--navy-12);
+    }
+
+    .hero-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(1.25rem, 4vw, 3.5rem) 1.85rem;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.3rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--teal);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .eyebrow {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 0.45rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 5.2vw, 4.45rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    /* =========================================================
+       BAND 2: ASYMMETRICAL 50/50 SPLIT STAGE (PURE WHITE)
+       ========================================================= */
+    .split-band {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--navy-12);
+    }
+
+    /* Left 50%: Borderless 360° Turntable Stage on Pure #FFFFFF */
+    .stage-half {
+      position: relative;
+      background-color: var(--white);
+      padding: 2.25rem clamp(1.5rem, 3.8vw, 3.5rem) 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--navy-12);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      z-index: 2;
+    }
+
+    .stage-kicker {
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 0.25rem;
+    }
+
+    .stage-model-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.1vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .stage-segment-tag {
+      font-family: var(--font-num);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy-68);
+      white-space: nowrap;
+    }
+
+    /* Open 360° Turntable Arena directly on #FFFFFF */
+    .turntable-arena {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      margin: 0.35rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--white);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      --poster-color: transparent;
+      --progress-bar-color: var(--teal);
+      outline: none;
+      cursor: grab;
+    }
+
+    model-viewer:active {
+      cursor: grabbing;
+    }
+
+    /* Unboxed Camera Angle & Auto-Rotate Controls */
+    .turntable-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .angle-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .angle-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--navy-24);
+      border-radius: 999px;
+      padding: 0.28rem 0.72rem;
+      font-family: var(--font-num);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .angle-btn:hover {
+      border-color: var(--navy);
+      background-color: var(--beige);
+    }
+
+    .angle-btn.active {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .interaction-hint {
+      font-family: var(--font-num);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy-68);
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--navy-12);
+      z-index: 2;
+    }
+
+    .stage-counter {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .stage-nav-btns {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .cycle-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--navy);
+      color: var(--navy);
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.18rem 0;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cycle-btn:hover {
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    /* Right 50%: Unboxed Specification & Valuation Controls */
+    .predictor-half {
+      background-color: var(--white);
+      padding: 2.25rem clamp(1.5rem, 4vw, 4rem) 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+    }
+
+    /* Prominent Live Price Readout */
+    .valuation-banner {
+      padding-bottom: 1.1rem;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .valuation-label {
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy-68);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .valuation-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .valuation-figure {
+      font-family: var(--font-num);
+      font-size: clamp(2.35rem, 3.8vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.2s ease;
+    }
+
+    .valuation-figure.loading {
+      opacity: 0.45;
+    }
+
+    .valuation-unit {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-left: 0.35rem;
+    }
+
+    .valuation-range {
+      font-family: var(--font-num);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-68);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-summary-line {
+      font-family: var(--font-num);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      margin-top: 0.4rem;
+    }
+
+    .caution-note {
+      display: none;
+      margin-top: 0.55rem;
+      padding-left: 0.65rem;
+      border-left: 2.5px solid var(--teal);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .caution-note.visible {
+      display: block;
+    }
+
+    /* Unboxed Editorial Form Controls */
+    .predictor-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .field-label {
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .field-live-val {
+      font-family: var(--font-num);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile Model Pill Selector */
+    .model-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .model-pill {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid var(--navy-24);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .model-pill:hover {
+      border-color: var(--navy);
+      background-color: var(--beige);
+    }
+
+    .model-pill.active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* Underline Numeric Input + Synchronized Range Slider */
+    .slider-input-row {
+      display: grid;
+      grid-template-columns: 1fr 116px;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .slider-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.55rem;
+    }
+
+    .underline-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.28rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .underline-input-wrap:focus-within {
+      border-color: var(--teal);
+    }
+
+    .underline-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-num);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      padding: 0;
+    }
+
+    .underline-suffix {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--navy-68);
+      margin-left: 0.35rem;
+      text-transform: uppercase;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      margin: 0;
+      height: 4px;
+      background: var(--beige);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2.5px solid var(--white);
+      outline: 1.5px solid var(--navy);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: var(--navy);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2.5px solid var(--white);
+      outline: 1.5px solid var(--navy);
+      cursor: pointer;
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-family: var(--font-num);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--navy-68);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Full-Width Two-Tab Fuel Toggle */
+    .fuel-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1.5px solid var(--navy-24);
+    }
+
+    .fuel-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1.5px;
+      padding: 0.58rem 1rem;
+      font-family: var(--font-num);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy-68);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fuel-btn:hover {
+      color: var(--navy);
+    }
+
+    .fuel-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Subtle Auto-Calculation Status Line */
+    .status-row {
+      padding-top: 0.15rem;
+    }
+
+    .inline-feedback {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy-68);
+    }
+
+    .inline-feedback.error {
+      color: var(--navy);
+      border-left: 3px solid var(--teal);
+      padding-left: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       SEAM OVERLAP ELEMENTS (SPLIT STAGE -> WARM BEIGE CATALOG)
+       ========================================================= */
+    .seam-strip {
+      position: relative;
+      z-index: 10;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+      height: 0;
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 4.5rem);
+      pointer-events: none;
+    }
+
+    .seam-badge {
+      pointer-events: auto;
+      transform: translateY(-50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 1.5px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.5rem;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .seam-badge:hover {
+      transform: translateY(-56%);
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .seam-badge:hover .seam-sub {
+      color: var(--sky);
+    }
+
+    .seam-val {
+      font-family: var(--font-num);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seam-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-top: 0.2rem;
+    }
+
+    /* =========================================================
+       BAND 3: BENCHMARK VEHICLE INDEX (WARM BEIGE)
+       ========================================================= */
+    .models-band {
+      width: 100%;
+      background-color: var(--beige);
+      padding: 5.75rem clamp(1.25rem, 4vw, 3.5rem) 5.25rem;
+      border-bottom: 1px solid var(--navy-12);
+    }
+
+    .models-container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .section-caption {
+      max-width: 44ch;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--navy-68);
+      margin: 0;
+    }
+
+    .editorial-list {
+      width: 100%;
+    }
+
+    .model-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 0.9fr auto;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.2rem 0.5rem;
+      border-bottom: 1px solid var(--navy-24);
+      transition: background-color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .model-row:hover {
+      background-color: rgba(255, 255, 255, 0.42);
+      padding-left: 1rem;
+    }
+
+    .model-row-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .model-row-meta {
+      font-family: var(--font-num);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-68);
+    }
+
+    .model-row-offset {
+      font-family: var(--font-num);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inspect-link {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid var(--navy);
+      padding: 0.22rem 0;
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .inspect-link:hover {
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    /* =========================================================
+       BAND 4: PRICING METHODOLOGY & FOOTER (DEEP NAVY)
+       ========================================================= */
+    .navy-band {
+      width: 100%;
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 5.25rem clamp(1.25rem, 4vw, 3.5rem) 3.25rem;
+    }
+
+    .navy-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .navy-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3.5rem;
+      padding-bottom: 3.25rem;
+      border-bottom: 1px solid var(--white-16);
+    }
+
+    .navy-eyebrow {
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin: 0 0 0.8rem;
+    }
+
+    .navy-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.15rem;
+      color: var(--white);
+    }
+
+    .navy-copy {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--white-78);
+      margin: 0;
+      max-width: 54ch;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-self: center;
+    }
+
+    .metric-item {
+      border-left: 2px solid var(--teal);
+      padding-left: 1.1rem;
+    }
+
+    .metric-num {
+      display: block;
+      font-family: var(--font-num);
+      font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+      font-weight: 700;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .metric-desc {
+      display: block;
+      font-family: var(--font-num);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-top: 0.35rem;
+    }
+
+    .footer-meta {
+      padding-top: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-num);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-78);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (< 1024px)
+       ========================================================= */
+    @media (max-width: 1023px) {
+      .split-band {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-half {
+        border-right: none;
+        border-bottom: 1px solid var(--navy-12);
+        padding-bottom: 2.5rem;
+      }
+
+      .predictor-half {
+        padding-bottom: 4.5rem;
+      }
+
+      .turntable-arena {
+        height: 300px;
+      }
+
+      .model-row {
+        grid-template-columns: 1fr 1fr auto;
+        gap: 0.65rem 1rem;
+      }
+
+      .navy-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .seam-strip {
+        gap: 0.85rem;
+      }
+
+      .seam-badge {
+        width: 82px;
+        height: 82px;
+      }
+
+      .seam-val {
+        font-size: 0.76rem;
+      }
+
+      .slider-input-row {
+        grid-template-columns: 1fr 102px;
+        gap: 1rem;
+      }
+
+      .metrics-strip {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       BAND 1: MINIMALIST NAVIGATION & ATMOSPHERIC HERO (SKY BLUE)
+       ========================================================= -->
+  <header class="hero-band">
+    <div class="hero-shell">
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <div class="nav-links">
+          <a href="#predictor" class="active">Valuation</a>
+          <a href="#models">Models</a>
+          <a href="#methodology">Methodology</a>
+        </div>
+      </nav>
+
+      <p class="eyebrow">Pakistan Used Automobile Market · 2005–2018</p>
+      <h1 class="hero-headline">AutoWorth</h1>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       BAND 2: ASYMMETRICAL 50/50 INTERACTIVE SPLIT STAGE (PURE WHITE)
+       ========================================================= -->
+  <main id="predictor" class="split-band">
+
+    <!-- LEFT 50%: TRUE 360° 3D TURNTABLE STAGE -->
+    <section class="stage-half" aria-label="Selected Vehicle 360° Turntable">
+      <div class="stage-header">
+        <div>
+          <p class="stage-kicker">Selected Vehicle</p>
+          <h2 id="stageModelTitle" class="stage-model-title">Civic</h2>
+        </div>
+        <span id="stageSegmentTag" class="stage-segment-tag">Honda · Sedan</span>
+      </div>
+
+      <div class="turntable-arena">
+        <model-viewer
+          id="carModelViewer"
+          src="/civic.glb"
+          alt="Honda Civic 360° 3D turntable"
+          camera-controls
+          touch-action="pan-y"
+          auto-rotate
+          auto-rotate-delay="900"
+          rotation-per-second="20deg"
+          interaction-prompt="none"
+          camera-orbit="38deg 78deg 105%"
+          min-camera-orbit="auto 42deg auto"
+          max-camera-orbit="auto 92deg auto"
+          shadow-intensity="1.15"
+          shadow-softness="0.85"
+          exposure="1.05"
+          environment-image="neutral"
+        ></model-viewer>
+      </div>
+
+      <!-- Camera Angle Presets & Turntable Controls -->
+      <div class="turntable-bar">
+        <div class="angle-presets" id="anglePresets">
+          <button type="button" class="angle-btn" data-orbit="38deg 78deg 105%">Front 3/4</button>
+          <button type="button" class="angle-btn" data-orbit="90deg 82deg 105%">Side</button>
+          <button type="button" class="angle-btn" data-orbit="142deg 78deg 105%">Rear 3/4</button>
+          <button type="button" class="angle-btn active" id="autoRotateToggle">360° Spin: On</button>
+        </div>
+        <span id="stageModeHint" class="interaction-hint">Drag 360° to orbit · Scroll to zoom</span>
+      </div>
+
+      <div class="stage-footer">
+        <span id="stageCounter" class="stage-counter">05 / 06</span>
+        <div class="stage-nav-btns">
+          <button type="button" id="prevCarBtn" class="cycle-btn">&larr; Prev Model</button>
+          <button type="button" id="nextCarBtn" class="cycle-btn">Next Model &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT 50%: UNBOXED SPECIFICATION & VALUATION CONTROLS -->
+    <section class="predictor-half" aria-label="Price Prediction Controls">
+
+      <div class="valuation-banner">
+        <span class="valuation-label">Estimated Market Valuation</span>
+        <div class="valuation-row">
+          <div>
+            <span id="priceOutput" class="valuation-figure">20.01</span>
+            <span class="valuation-unit">Lakh PKR</span>
+          </div>
+          <span id="rangeOutput" class="valuation-range">Range: 18.77 – 21.25 Lakh</span>
+        </div>
+        <div id="specSummary" class="spec-summary-line">Civic · 2016 · 60,000 km · Petrol</div>
+        <div id="cautionNote" class="caution-note" role="note"></div>
+      </div>
+
+      <form id="predictForm" class="predictor-form" novalidate>
+
+        <!-- 1. Car Model (hydrated from GET /options) -->
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" id="modelGroupLabel">Car Model</label>
+            <span id="modelSelectedLabel" class="field-live-val">Civic</span>
+          </div>
+          <div id="modelSelector" class="model-selector" role="radiogroup" aria-labelledby="modelGroupLabel">
+            <button type="button" class="model-pill" data-model="Alto">Alto</button>
+            <button type="button" class="model-pill" data-model="Mehran VXR">Mehran VXR</button>
+            <button type="button" class="model-pill" data-model="Cultus VXR">Cultus VXR</button>
+            <button type="button" class="model-pill" data-model="City IVTEC">City IVTEC</button>
+            <button type="button" class="model-pill active" data-model="Civic">Civic</button>
+            <button type="button" class="model-pill" data-model="Corolla GLI">Corolla GLI</button>
+          </div>
+        </div>
+
+        <!-- 2. Model Year (2005 - 2018) -->
+        <div class="field-group">
+          <div class="field-header">
+            <label for="yearRange" class="field-label">Model Year</label>
+            <span id="ageBadge" class="field-live-val">Age: 4 yrs</span>
+          </div>
+          <div class="slider-input-row">
+            <div class="slider-col">
+              <input type="range" id="yearRange" min="2005" max="2018" step="1" value="2016" />
+              <div class="range-ticks">
+                <span id="yearMinTick">2005</span>
+                <span id="yearMaxTick">2018</span>
+              </div>
+            </div>
+            <div class="underline-input-wrap">
+              <input
+                type="number"
+                id="yearInput"
+                class="underline-input"
+                min="2005"
+                max="2018"
+                value="2016"
+                aria-label="Model Year numeric input"
+                required
+              />
+              <span class="underline-suffix">YR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. KMs Driven (1,000 - 300,000) -->
+        <div class="field-group">
+          <div class="field-header">
+            <label for="kmsRange" class="field-label">KMs Driven</label>
+            <span id="kmsFormattedLabel" class="field-live-val">60,000 km</span>
+          </div>
+          <div class="slider-input-row">
+            <div class="slider-col">
+              <input type="range" id="kmsRange" min="1000" max="300000" step="1000" value="60000" />
+              <div class="range-ticks">
+                <span id="kmsMinTick">1,000 km</span>
+                <span id="kmsMaxTick">300,000 km</span>
+              </div>
+            </div>
+            <div class="underline-input-wrap">
+              <input
+                type="number"
+                id="kmsInput"
+                class="underline-input"
+                min="1000"
+                max="300000"
+                step="500"
+                value="60000"
+                aria-label="Kilometers driven numeric input"
+                required
+              />
+              <span class="underline-suffix">KM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Fuel Type -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label" id="fuelGroupLabel">Fuel Type</span>
+            <span id="fuelSelectedLabel" class="field-live-val">Petrol</span>
+          </div>
+          <div id="fuelToggle" class="fuel-toggle" role="radiogroup" aria-labelledby="fuelGroupLabel">
+            <button type="button" class="fuel-btn active" data-fuel="Petrol">Petrol</button>
+            <button type="button" class="fuel-btn" data-fuel="CNG">CNG</button>
+          </div>
+        </div>
+
+        <!-- Live Auto-Sync Status -->
+        <div class="status-row">
+          <span id="statusFeedback" class="inline-feedback" role="status" aria-live="polite">
+            Updates automatically as you adjust specifications
+          </span>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SEAM OVERLAP ELEMENTS (SPLIT STAGE -> WARM BEIGE CATALOG)
+       ========================================================= -->
+  <div class="seam-strip" aria-hidden="true">
+    <div class="seam-badge">
+      <span class="seam-val">0.90</span>
+      <span class="seam-sub">Fit R²</span>
+    </div>
+    <div class="seam-badge">
+      <span class="seam-val">1.24 L</span>
+      <span class="seam-sub">Avg Error</span>
+    </div>
+    <div class="seam-badge">
+      <span class="seam-val">3,828</span>
+      <span class="seam-sub">Listings</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BAND 3: BENCHMARK VEHICLE INDEX (WARM BEIGE)
+       ========================================================= -->
+  <section id="models" class="models-band" aria-label="Benchmark Vehicle Index">
+    <div class="models-container">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">Benchmark Vehicle Index</p>
+          <h2 class="section-title">Six benchmark models, indexed against Alto.</h2>
+        </div>
+        <p class="section-caption">
+          Alto serves as the baseline reference tier. Each vehicle class shifts the base valuation up or down
+          before age, mileage, and fuel adjustments are applied.
+        </p>
+      </div>
+
+      <div class="editorial-list">
+        <div class="model-row">
+          <span class="model-row-name">Alto</span>
+          <span class="model-row-meta">Suzuki</span>
+          <span class="model-row-meta">Hatchback</span>
+          <span class="model-row-offset">0.00 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="Alto">Inspect &amp; Price &rarr;</button>
+        </div>
+
+        <div class="model-row">
+          <span class="model-row-name">Mehran VXR</span>
+          <span class="model-row-meta">Suzuki</span>
+          <span class="model-row-meta">Hatchback</span>
+          <span class="model-row-offset">&minus;2.98 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="Mehran VXR">Inspect &amp; Price &rarr;</button>
+        </div>
+
+        <div class="model-row">
+          <span class="model-row-name">Cultus VXR</span>
+          <span class="model-row-meta">Suzuki</span>
+          <span class="model-row-meta">Hatchback</span>
+          <span class="model-row-offset">+0.26 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="Cultus VXR">Inspect &amp; Price &rarr;</button>
+        </div>
+
+        <div class="model-row">
+          <span class="model-row-name">City IVTEC</span>
+          <span class="model-row-meta">Honda</span>
+          <span class="model-row-meta">Sedan</span>
+          <span class="model-row-offset">+5.21 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="City IVTEC">Inspect &amp; Price &rarr;</button>
+        </div>
+
+        <div class="model-row">
+          <span class="model-row-name">Corolla GLI</span>
+          <span class="model-row-meta">Toyota</span>
+          <span class="model-row-meta">Sedan</span>
+          <span class="model-row-offset">+6.83 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="Corolla GLI">Inspect &amp; Price &rarr;</button>
+        </div>
+
+        <div class="model-row">
+          <span class="model-row-name">Civic</span>
+          <span class="model-row-meta">Honda</span>
+          <span class="model-row-meta">Sedan</span>
+          <span class="model-row-offset">+8.93 Lakh</span>
+          <button type="button" class="inspect-link" data-inspect="Civic">Inspect &amp; Price &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BAND 4: PRICING METHODOLOGY & FOOTER (DEEP NAVY)
+       ========================================================= -->
+  <footer id="methodology" class="navy-band">
+    <div class="navy-inner">
+      <div class="navy-grid">
+        <div>
+          <p class="navy-eyebrow">AutoWorth Pricing Methodology</p>
+          <h2 class="navy-title">Transparent depreciation calibrated on Pakistani market data.</h2>
+          <p class="navy-copy">
+            AutoWorth estimates fair cash market value from 3,828 verified Pakistani listings across 2005–2018
+            model years. Each valuation weighs chassis segment premium, annual age depreciation, odometer wear,
+            and fuel configuration in real time.
+          </p>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-num">&minus;0.68 L</span>
+            <span class="metric-desc">Depreciation / Yr</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">&minus;1.18 L</span>
+            <span class="metric-desc">Per 100k KM</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-num">&plusmn;1.24 L</span>
+            <span class="metric-desc">Typical Spread</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 AutoWorth Pakistan · Instant Used Vehicle Valuation</span>
+        <span>Supported Range: 2005–2018 · 1,000–300,000 KM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: 360° TURNTABLE + /OPTIONS + /PREDICT CLIENT
+       ========================================================= -->
+  <script>
+    let MODEL_ORDER = [
+      "Alto",
+      "Mehran VXR",
+      "Cultus VXR",
+      "City IVTEC",
+      "Civic",
+      "Corolla GLI"
+    ];
+
+    const VEHICLE_SPECS = {
+      "Alto": {
+        segment: "Suzuki · Hatchback",
+        counter: "01 / 06",
+        slug: "alto"
+      },
+      "Mehran VXR": {
+        segment: "Suzuki · Hatchback",
+        counter: "02 / 06",
+        slug: "mehran"
+      },
+      "Cultus VXR": {
+        segment: "Suzuki · Hatchback",
+        counter: "03 / 06",
+        slug: "cultus"
+      },
+      "City IVTEC": {
+        segment: "Honda · Sedan",
+        counter: "04 / 06",
+        slug: "city"
+      },
+      "Civic": {
+        segment: "Honda · Sedan",
+        counter: "05 / 06",
+        slug: "civic"
+      },
+      "Corolla GLI": {
+        segment: "Toyota · Sedan",
+        counter: "06 / 06",
+        slug: "corolla"
+      }
+    };
+
+    const bounds = {
+      yearMin: 2005,
+      yearMax: 2018,
+      kmsMin: 1000,
+      kmsMax: 300000
+    };
+
+    // ---------------------------------------------------------
+    // 1. True 360° Turntable Showcase
+    // ---------------------------------------------------------
+    const modelViewerEl = document.getElementById("carModelViewer");
+    const stageModeHintEl = document.getElementById("stageModeHint");
+    const autoRotateBtn = document.getElementById("autoRotateToggle");
+    let isAutoRotating = true;
+
+    modelViewerEl.addEventListener("load", () => {
+      stageModeHintEl.textContent = "Drag 360° to orbit · Scroll to zoom";
+    });
+
+    modelViewerEl.addEventListener("error", () => {
+      const currentSlug = (VEHICLE_SPECS[state.model_name] || VEHICLE_SPECS["Civic"]).slug;
+      stageModeHintEl.textContent = `Check ${currentSlug}.glb in public/ or static/`;
+    });
+
+    document.querySelectorAll("[data-orbit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modelViewerEl.cameraOrbit = btn.dataset.orbit;
+      });
+    });
+
+    autoRotateBtn.addEventListener("click", () => {
+      isAutoRotating = !isAutoRotating;
+      modelViewerEl.autoRotate = isAutoRotating;
+      autoRotateBtn.classList.toggle("active", isAutoRotating);
+      autoRotateBtn.textContent = isAutoRotating ? "360° Spin: On" : "360° Spin: Off";
+    });
+
+    function switchVehicleShowcase(modelName) {
+      const spec = VEHICLE_SPECS[modelName] || VEHICLE_SPECS["Civic"];
+      document.getElementById("stageModelTitle").textContent = modelName;
+      document.getElementById("stageSegmentTag").textContent = spec.segment;
+      document.getElementById("stageCounter").textContent = spec.counter;
+
+      modelViewerEl.alt = `${modelName} 360° 3D turntable`;
+      modelViewerEl.src = `/${spec.slug}.glb`;
+    }
+
+    // ---------------------------------------------------------
+    // 2. Load Allowed Choices from GET /options on Page Open
+    // ---------------------------------------------------------
+    async function loadApiOptions() {
+      try {
+        const res = await fetch("/options");
+        if (!res.ok) return;
+        const opts = await res.json();
+
+        if (Array.isArray(opts.models) && opts.models.length > 0) {
+          MODEL_ORDER = opts.models;
+          const container = document.getElementById("modelSelector");
+          container.innerHTML = opts.models
+            .map(
+              (m) =>
+                `<button type="button" class="model-pill${m === state.model_name ? " active" : ""}" data-model="${m}">${m}</button>`
+            )
+            .join("");
+          bindModelPills();
+        }
+
+        if (Array.isArray(opts.fuels) && opts.fuels.length > 0) {
+          const fuelContainer = document.getElementById("fuelToggle");
+          fuelContainer.innerHTML = opts.fuels
+            .map(
+              (f) =>
+                `<button type="button" class="fuel-btn${f === state.fuel ? " active" : ""}" data-fuel="${f}">${f}</button>`
+            )
+            .join("");
+          bindFuelButtons();
+        }
+
+        if (opts.year_range) {
+          bounds.yearMin = opts.year_range.min;
+          bounds.yearMax = opts.year_range.max;
+          document.getElementById("yearRange").min = bounds.yearMin;
+          document.getElementById("yearRange").max = bounds.yearMax;
+          document.getElementById("yearInput").min = bounds.yearMin;
+          document.getElementById("yearInput").max = bounds.yearMax;
+          document.getElementById("yearMinTick").textContent = bounds.yearMin;
+          document.getElementById("yearMaxTick").textContent = bounds.yearMax;
+        }
+
+        if (opts.kms_range) {
+          bounds.kmsMin = opts.kms_range.min;
+          bounds.kmsMax = opts.kms_range.max;
+          document.getElementById("kmsRange").min = bounds.kmsMin;
+          document.getElementById("kmsRange").max = bounds.kmsMax;
+          document.getElementById("kmsInput").min = bounds.kmsMin;
+          document.getElementById("kmsInput").max = bounds.kmsMax;
+          document.getElementById("kmsMinTick").textContent = `${bounds.kmsMin.toLocaleString("en-US")} km`;
+          document.getElementById("kmsMaxTick").textContent = `${bounds.kmsMax.toLocaleString("en-US")} km`;
+        }
+      } catch (_) {
+        // Keep built-in defaults if offline
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. Form State, Debounced Sync & FastAPI POST /predict
+    // ---------------------------------------------------------
+    const state = {
+      model_name: "Civic",
+      year: 2016,
+      kms_driven: 60000,
+      fuel: "Petrol"
+    };
+
+    let activeAbortController = null;
+    let debounceTimer = null;
+    let displayedPrice = 20.01;
+
+    function animatePriceValue(targetVal) {
+      const el = document.getElementById("priceOutput");
+      const startVal = isNaN(displayedPrice) ? targetVal : displayedPrice;
+      const duration = 280;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = startVal + (targetVal - startVal) * eased;
+        el.textContent = current.toFixed(2);
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          displayedPrice = targetVal;
+          el.textContent = targetVal.toFixed(2);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function syncUIState() {
+      document.querySelectorAll(".model-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.model === state.model_name);
+      });
+      document.getElementById("modelSelectedLabel").textContent = state.model_name;
+
+      document.getElementById("yearRange").value = state.year;
+      document.getElementById("yearInput").value = state.year;
+      const age = 2020 - state.year;
+      document.getElementById("ageBadge").textContent = `Age: ${age} ${age === 1 ? "yr" : "yrs"}`;
+
+      document.getElementById("kmsRange").value = state.kms_driven;
+      document.getElementById("kmsInput").value = state.kms_driven;
+      document.getElementById("kmsFormattedLabel").textContent = `${state.kms_driven.toLocaleString("en-US")} km`;
+
+      document.querySelectorAll(".fuel-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.fuel === state.fuel);
+      });
+      document.getElementById("fuelSelectedLabel").textContent = state.fuel;
+
+      document.getElementById("specSummary").textContent =
+        `${state.model_name} · ${state.year} · ${state.kms_driven.toLocaleString("en-US")} km · ${state.fuel}`;
+    }
+
+    function schedulePrediction(delayMs = 150) {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => requestPrediction(), delayMs);
+    }
+
+    async function requestPrediction() {
+      clearTimeout(debounceTimer);
+      const priceEl = document.getElementById("priceOutput");
+      const rangeEl = document.getElementById("rangeOutput");
+      const cautionEl = document.getElementById("cautionNote");
+      const statusEl = document.getElementById("statusFeedback");
+
+      if (activeAbortController) {
+        activeAbortController.abort();
+      }
+      activeAbortController = new AbortController();
+
+      priceEl.classList.add("loading");
+      statusEl.className = "inline-feedback";
+      statusEl.textContent = "Updating valuation...";
+
+      const payload = {
+        model_name: state.model_name,
+        year: parseInt(state.year, 10),
+        kms_driven: parseFloat(state.kms_driven),
+        fuel: state.fuel
+      };
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: activeAbortController.signal
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          const detailMsg = Array.isArray(errData.detail)
+            ? errData.detail[0]?.msg || "Invalid vehicle parameters"
+            : errData.detail || `Server returned HTTP ${response.status}`;
+          throw new Error(detailMsg);
+        }
+
+        const data = await response.json();
+        if (typeof data.predicted_price_lakh !== "number") {
+          throw new Error("Invalid response format from /predict");
+        }
+
+        priceEl.classList.remove("loading");
+        animatePriceValue(data.predicted_price_lakh);
+
+        if (Array.isArray(data.range_lakh) && data.range_lakh.length === 2) {
+          rangeEl.textContent = `Range: ${data.range_lakh[0].toFixed(2)} – ${data.range_lakh[1].toFixed(2)} Lakh`;
+        }
+
+        if (data.warning) {
+          cautionEl.textContent = data.warning;
+          cautionEl.classList.add("visible");
+        } else {
+          cautionEl.textContent = "";
+          cautionEl.classList.remove("visible");
+        }
+
+        statusEl.className = "inline-feedback";
+        statusEl.textContent = "Updates automatically as you adjust specifications";
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        priceEl.classList.remove("loading");
+        statusEl.className = "inline-feedback error";
+        statusEl.textContent = err.message.includes("Failed to fetch")
+          ? "Valuation service offline. Start Uvicorn at http://127.0.0.1:8000."
+          : err.message;
+      }
+    }
+
+    function selectModel(modelName) {
+      state.model_name = modelName;
+      syncUIState();
+      switchVehicleShowcase(modelName);
+      requestPrediction();
+    }
+
+    function bindModelPills() {
+      document.querySelectorAll(".model-pill").forEach((btn) => {
+        btn.addEventListener("click", () => selectModel(btn.dataset.model));
+      });
+    }
+
+    function bindFuelButtons() {
+      document.querySelectorAll(".fuel-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fuel = btn.dataset.fuel;
+          syncUIState();
+          requestPrediction();
+        });
+      });
+    }
+
+    bindModelPills();
+    bindFuelButtons();
+
+    document.getElementById("prevCarBtn").addEventListener("click", () => {
+      const idx = MODEL_ORDER.indexOf(state.model_name);
+      const prevIdx = (idx - 1 + MODEL_ORDER.length) % MODEL_ORDER.length;
+      selectModel(MODEL_ORDER[prevIdx]);
+    });
+
+    document.getElementById("nextCarBtn").addEventListener("click", () => {
+      const idx = MODEL_ORDER.indexOf(state.model_name);
+      const nextIdx = (idx + 1) % MODEL_ORDER.length;
+      selectModel(MODEL_ORDER[nextIdx]);
+    });
+
+    document.querySelectorAll("[data-inspect]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectModel(btn.dataset.inspect);
+        document.getElementById("predictor").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const yearRange = document.getElementById("yearRange");
+    const yearInput = document.getElementById("yearInput");
+
+    yearRange.addEventListener("input", () => {
+      state.year = parseInt(yearRange.value, 10);
+      syncUIState();
+      schedulePrediction(140);
+    });
+    yearRange.addEventListener("change", () => requestPrediction());
+
+    yearInput.addEventListener("change", () => {
+      let val = parseInt(yearInput.value, 10);
+      if (isNaN(val)) val = 2016;
+      state.year = Math.max(bounds.yearMin, Math.min(bounds.yearMax, val));
+      syncUIState();
+      requestPrediction();
+    });
+
+    const kmsRange = document.getElementById("kmsRange");
+    const kmsInput = document.getElementById("kmsInput");
+
+    kmsRange.addEventListener("input", () => {
+      state.kms_driven = parseFloat(kmsRange.value);
+      syncUIState();
+      schedulePrediction(140);
+    });
+    kmsRange.addEventListener("change", () => requestPrediction());
+
+    kmsInput.addEventListener("change", () => {
+      let val = parseFloat(kmsInput.value);
+      if (isNaN(val)) val = 60000;
+      state.kms_driven = Math.max(bounds.kmsMin, Math.min(bounds.kmsMax, val));
+      syncUIState();
+      requestPrediction();
+    });
+
+    document.getElementById("predictForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      requestPrediction();
+    });
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadApiOptions();
+      syncUIState();
+      switchVehicleShowcase(state.model_name);
+      requestPrediction();
+    });
+  </script>
+</body>
+</html>
