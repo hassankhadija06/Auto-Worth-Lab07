@@ -952,6 +952,50 @@
         gap: 1.25rem;
       }
     }
+    @media (max-width: 640px) {
+  /* Stack header items cleanly with tight padding */
+  header, .hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px 22px;
+    gap: 6px;
+  }
+
+  /* Move navigation links below the brand title as a full-width tab row */
+  nav, .nav-links {
+    order: 3;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(20, 35, 58, 0.12);
+    gap: 8px;
+  }
+
+  nav a, .nav-links a, nav button, .nav-links button {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    padding-bottom: 6px;
+  }
+
+  /* Keep the subtitle on a single crisp line */
+  .eyebrow, header p {
+    order: 1;
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  /* Scale down AutoWorth title slightly for mobile width */
+  header h1, .brand-title {
+    order: 2;
+    font-size: 36px;
+    line-height: 1.05;
+    margin: 0;
+  }
+}
   </style>
 </head>
 <body>
