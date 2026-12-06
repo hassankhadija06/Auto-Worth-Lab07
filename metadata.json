@@ -1,0 +1,31 @@
+{
+  "model_name": "AutoWorth Used Car Price Predictor",
+  "artifact_file": "car_price_model.joblib",
+  "algorithm": "Multiple Linear Regression (scikit-learn)",
+  "target_variable": "Price_lakh",
+  "currency": "Lakh PKR",
+  "reference_year": 2020,
+  "baseline_model": "Alto",
+  "training_data": {
+    "source_file": "pakistan_used_cars_clean.csv",
+    "total_records": 3828,
+    "train_split": 3062,
+    "test_split": 766,
+    "random_state": 42,
+    "supported_years": [2005, 2018],
+    "supported_kms": [1000, 300000]
+  },
+  "evaluation_metrics": {
+    "test_mae_lakh": 1.24,
+    "test_r2": 0.90
+  },
+  "software_stack": [
+    "Python 3.11+",
+    "pandas",
+    "NumPy",
+    "scikit-learn",
+    "joblib",
+    "FastAPI",
+    "Pydantic"
+  ]
+}
