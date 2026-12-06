@@ -953,47 +953,49 @@
       }
     }
     @media (max-width: 640px) {
-  /* Stack header items cleanly with tight padding */
-  header, .hero-header {
+  .hero-shell {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 18px 20px 22px;
-    gap: 6px;
+    padding: 1.1rem 1.25rem 1.25rem;
   }
 
-  /* Move navigation links below the brand title as a full-width tab row */
-  nav, .nav-links {
-    order: 3;
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(20, 35, 58, 0.12);
-    gap: 8px;
-  }
-
-  nav a, .nav-links a, nav button, .nav-links button {
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    padding-bottom: 6px;
-  }
-
-  /* Keep the subtitle on a single crisp line */
-  .eyebrow, header p {
+  /* 1. Keep the eyebrow subtitle on one crisp line at the top */
+  .eyebrow {
     order: 1;
-    font-size: 10.5px;
-    letter-spacing: 0.07em;
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
     white-space: nowrap;
+    margin-bottom: 0.25rem;
   }
 
-  /* Scale down AutoWorth title slightly for mobile width */
-  header h1, .brand-title {
+  /* 2. Place the AutoWorth title directly underneath */
+  .hero-headline {
     order: 2;
-    font-size: 36px;
+    font-size: 2.35rem;
     line-height: 1.05;
-    margin: 0;
+  }
+
+  /* 3. Move the 3 navigation links into a clean bottom tab row */
+  .top-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 0.85rem;
+    margin-bottom: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(15, 30, 54, 0.14);
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
   }
 }
   </style>
