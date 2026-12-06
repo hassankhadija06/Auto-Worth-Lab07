@@ -37,15 +37,8 @@
 
 <br />
 
-<!-- Replace the block below with ![AutoWorth 3D Showroom](public/preview.png) once you capture a screenshot -->
-<table>
-  <tr>
-    <td align="center">
-      <b>🖥️ Split-Screen Editorial Interface</b><br />
-      <sub><b>Left Stage:</b> True 360° interactive 3D car turntable (<code>.glb</code>) &nbsp;|&nbsp; <b>Right Stage:</b> Live sliders, confidence bounds &amp; caution engine</sub>
-    </td>
-  </tr>
-</table>
+![AutoWorth 3D Showroom](public/preview.png)
+
 
 </div>
 
@@ -127,31 +120,32 @@ $$\hat{y} = 14.50 - 0.679(\text{Age}) - 0.0118(\text{KM}_k) - 0.10(\text{CNG}) +
 
 ---
 
+
 ## 🏗️ System Architecture
 
-```mermaid
-flowchart LR
-    subgraph Client["🖥️ Browser Client (index.html)"]
-        Controls["UI Controls\n(Model Pills · Sliders · Fuel)"]
-        Stage["360° 3D Turntable\n(<model-viewer>)"]
-    end
+![AutoWorth System Architecture](public/architecture.svg)
 
-    subgraph API["⚙️ FastAPI Service (main.py)"]
-        Meta["GET /options & GET /health"]
-        Predict["POST /predict\n(Pydantic Validation + Warnings)"]
-        Joblib[("car_price_model.joblib\n(LinearRegression)")]
-    end
-
-    subgraph CDN["☁️ Vercel Global Edge CDN"]
-        Assets["public/*.glb\n(6 x 3D Vehicle Models)"]
-    end
-
-    Controls -- "1. Fetch allowed bounds" --> Meta
-    Controls -- "2. Send car specs (JSON)" --> Predict
-    Predict --> Joblib
-    Joblib -- "3. Price + ±1.24L Range + Caution" --> Controls
-    Assets -- "Stream 3D meshes directly" --> Stage
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **3D Asset Delivery** | Vercel Edge CDN (`public/`) | Streams the six `.glb` 3D car meshes directly to the browser without slowing down the API |
+| **Frontend Showroom** | HTML5 · CSS3 · JS · Google `model-viewer` | Renders the 360° interactive car turntable and sends live form updates |
+| **REST API** | FastAPI · Pydantic | Validates inputs, checks service health, and formats predictions + buyer cautions |
+| **ML Inference** | `scikit-learn` · `joblib` | Runs the trained Multiple Linear Regression model (`R² = 0.90`, `MAE = 1.24 Lakh`) |
 ```
+
+| Component | Technology | Role |
+| :--- | :--- | :--- |
+| **3D Asset Delivery** | Vercel Edge CDN (`public/`) | Streams the six `.glb` 3D car meshes directly to the browser without slowing down the API |
+| **Frontend Showroom** | HTML5 · CSS3 · JS · Google `model-viewer` | Renders the 360° interactive car turntable and sends live form updates |
+| **REST API** | FastAPI · Pydantic | Validates inputs, checks service health, and formats predictions + buyer cautions |
+| **ML Inference** | `scikit-learn` · `joblib` | Runs the trained Multiple Linear Regression model (`R² = 0.90`, `MAE = 1.24 Lakh`) |
+```
+
+| Layer | Technology | Responsibility |
+| :--- | :--- | :--- |
+| **Interactive Frontend** | HTML5 · CSS3 · Vanilla JS · `<model-viewer>` | Renders the 360° 3D car turntable, syncs sliders/inputs, and displays live valuations |
+| **Inference API** | FastAPI · Pydantic · `joblib` · `scikit-learn` | Validates vehicle specs, executes `car_price_model.joblib`, and computes confidence bounds |
+| **Asset Delivery** | Vercel Edge CDN (`public/`) | Streams the six `.glb` 3D vehicle models globally without inflating serverless function size |
 
 ---
 
