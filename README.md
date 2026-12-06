@@ -246,7 +246,7 @@ Open **`http://127.0.0.1:8000`** for the **3D Showroom & Predictor**, or **`http
 
 <div align="center">
 
-**CS-3105 Machine Learning Lab · Labs 06 & 07**  
+**CS-3105 Machine Learning Lab · Lab 07**  
 *Model Training, Serialization, REST API Serving & Cloud Deployment*  
 Instructed by **Engr. Muhammad Awais**
 
