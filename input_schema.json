@@ -1,0 +1,41 @@
+{
+  "endpoint": "POST /predict",
+  "request_schema": {
+    "model_name": {
+      "type": "string",
+      "required": true,
+      "allowed_values": [
+        "Alto",
+        "Mehran VXR",
+        "Cultus VXR",
+        "City IVTEC",
+        "Civic",
+        "Corolla GLI"
+      ]
+    },
+    "year": {
+      "type": "integer",
+      "required": true,
+      "min": 2005,
+      "max": 2018
+    },
+    "kms_driven": {
+      "type": "number",
+      "required": true,
+      "min": 1000,
+      "max": 300000
+    },
+    "fuel": {
+      "type": "string",
+      "required": true,
+      "allowed_values": ["Petrol", "CNG"]
+    }
+  },
+  "response_schema": {
+    "predicted_price_lakh": "float",
+    "currency": "Lakh PKR",
+    "spread_lakh": "float",
+    "range_lakh": ["float (lower)", "float (upper)"],
+    "warning": "string | null"
+  }
+}
