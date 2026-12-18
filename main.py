@@ -1,3 +1,11 @@
+import os
+import asyncio
+import sys
+from dotenv import load_dotenv
+from google import genai
+from mcp import Client, StdioServerParameters
+
+load_dotenv()
 import json
 import logging
 from pathlib import Path
@@ -173,7 +181,119 @@ def predict_price(car: CarInput):
         warning=warning_msg,
     )
 
+# =========================================================
+# MCP-POWERED AI CHAT ENDPOINT (POST /chat)
+# =========================================================
+CHAT_SYSTEM_INSTRUCTION = """You are AutoWorth AI, an expert assistant for Pakistani used car valuations.
+Always use the connected MCP tools to estimate, compare, or analyze car prices—never invent prices.
+If a tool returns adjustment_notes (for example, mapping 'Toyota Corolla' to 'Corolla GLI', clamping year 2019 to 2018, or noting unsupported specs like engine cc or transmission), clearly mention those notes in your reply.
+Keep replies concise, clear, and easy to scan in a chat drawer. Present prices in Lakh PKR with the estimated range."""
 
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=1000)
+    previous_interaction_id: Optional[str] = None
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    interaction_id: str
+    tools_used: list[str] = []
+
+
+def _extract_mcp_output(call_result) -> dict | str:
+    if getattr(call_result, "structured_content", None) is not None:
+        return call_result.structured_content
+    parts = [getattr(c, "text", str(c)) for c in (call_result.content or [])]
+    text = "\n".join(parts)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return text
+
+
+@app.post("/chat", response_model=ChatResponse)
+async def chat_with_mcp(req: ChatRequest):
+    """Run Gemini with the AutoWorth MCP server tools over stdio."""
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise HTTPException(
+            status_code=500,
+            detail="GEMINI_API_KEY is missing from .env.",
+        )
+
+    gemini = genai.Client(api_key=api_key)
+    server_script = str(BASE_DIR / "mcp_server.py")
+    server_params = StdioServerParameters(
+        command=sys.executable,
+        args=[server_script],
+        env={**os.environ},
+    )
+
+    tools_used: list[str] = []
+
+    try:
+        async with Client(server_params) as mcp_client:
+            tools_resp = await mcp_client.list_tools()
+            gemini_tools = [
+                {
+                    "type": "function",
+                    "name": t.name,
+                    "description": t.description or f"Execute MCP tool {t.name}",
+                    "parameters": t.input_schema,
+                }
+                for t in tools_resp.tools
+            ]
+
+            kwargs = {
+                "model": "gemini-3.5-flash-lite",
+                "system_instruction": CHAT_SYSTEM_INSTRUCTION,
+                "input": req.message,
+                "tools": gemini_tools,
+                "generation_config": {"thinking_level": "low"},
+            }
+            if req.previous_interaction_id:
+                kwargs["previous_interaction_id"] = req.previous_interaction_id
+
+            interaction = await asyncio.to_thread(gemini.interactions.create, **kwargs)
+
+            while True:
+                fc_steps = [s for s in interaction.steps if s.type == "function_call"]
+                if not fc_steps:
+                    break
+
+                function_results = []
+                for step in fc_steps:
+                    tools_used.append(step.name)
+                    mcp_result = await mcp_client.call_tool(step.name, dict(step.arguments))
+                    function_results.append({
+                        "type": "function_result",
+                        "name": step.name,
+                        "call_id": step.id,
+                        "result": _extract_mcp_output(mcp_result),
+                    })
+
+                interaction = await asyncio.to_thread(
+                    gemini.interactions.create,
+                    model="gemini-3.5-flash-lite",
+                    previous_interaction_id=interaction.id,
+                    system_instruction=CHAT_SYSTEM_INSTRUCTION,
+                    tools=gemini_tools,
+                    input=function_results,
+                    generation_config={"thinking_level": "low"},
+                )
+
+        return ChatResponse(
+            reply=interaction.output_text or "I couldn't generate a response for that query.",
+            interaction_id=interaction.id,
+            tools_used=tools_used,
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("MCP chat error: %s", exc)
+        raise HTTPException(status_code=500, detail=f"AI assistant error: {exc}")
+    
 # Mount 3D model directory so /{slug}.glb works locally and on Vercel CDN
 if PUBLIC_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(PUBLIC_DIR)), name="public")

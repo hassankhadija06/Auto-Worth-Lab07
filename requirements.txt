@@ -5,3 +5,7 @@ scikit-learn
 pandas
 numpy
 pydantic
+mcp[cli]
+httpx
+google-genai
+python-dotenv
