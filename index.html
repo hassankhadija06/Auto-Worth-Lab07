@@ -1310,22 +1310,36 @@
     /* Compact floating bottom-left card on mobile */
     @media (max-width: 640px) {
       .ai-fab {
-        left: 0.85rem;
-        bottom: 0.85rem;
-        padding: 0.6rem 0.95rem;
+        right: 0.85rem;
+        left: auto;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        padding: 0.62rem 1rem;
         font-size: 0.68rem;
       }
 
       .ai-drawer {
-        left: 0.85rem;
-        bottom: 0.85rem;
-        width: min(320px, calc(100vw - 1.7rem));
-        height: min(420px, 58dvh);
+        right: 0.85rem;
+        left: auto;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        width: min(330px, calc(100vw - 1.7rem));
+        height: min(440px, 56dvh);
         border-radius: 16px;
+        transform-origin: bottom right;
+      }
+
+      .ai-input {
+        min-width: 0;
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on tap */
+        padding: 0.48rem 0.8rem;
+      }
+
+      .ai-send-btn {
+        flex-shrink: 0;
+        padding: 0 0.85rem;
       }
 
       .ai-msg {
-        font-size: 0.8rem;
+        font-size: 0.84rem;
         max-width: 92%;
       }
     }
@@ -2041,7 +2055,7 @@
     <div class="ai-drawer-header">
       <div>
         <h3 class="ai-drawer-title">AutoWorth AI</h3>
-        <div class="ai-drawer-sub">MCP · Linear Regression Assistant</div>
+        <div class="ai-drawer-sub">Pakistan Used Car Price Guide</div>
       </div>
       <button type="button" id="aiCloseBtn" class="ai-close-btn" aria-label="Close chat">&times;</button>
     </div>
@@ -2057,7 +2071,7 @@
     </div>
 
     <form id="aiForm" class="ai-form">
-      <input type="text" id="aiInput" class="ai-input" placeholder="e.g. 2018 Honda City 50,000 km..." autocomplete="off" required />
+      <input type="text" id="aiInput" class="ai-input" placeholder="Ask about a car..." autocomplete="off" required />
       <button type="submit" id="aiSendBtn" class="ai-send-btn">Send</button>
     </form>
   </aside>
@@ -2083,6 +2097,7 @@
             .replace(/>/g, "&gt;");
           const formatted = escaped
             .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.+?)\*/g, "<em>$1</em>")
             .replace(/^[•*-]\s+/gm, "• ")
             .replace(/\n/g, "<br>");
           div.innerHTML = formatted;
