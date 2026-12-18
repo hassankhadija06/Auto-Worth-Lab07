@@ -1218,6 +1218,15 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+    .ai-msg.assistant strong {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .ai-msg.assistant {
+      line-height: 1.55;
+      padding: 0.85rem 1rem;
+    }
   </style>
 </head>
 <body>
@@ -1965,7 +1974,19 @@
       function appendMessage(role, text, toolsUsed = []) {
         const div = document.createElement("div");
         div.className = `ai-msg ${role}`;
-        div.textContent = text;
+        if (role === "assistant") {
+          const escaped = text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          const formatted = escaped
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/^[•*-]\s+/gm, "• ")
+            .replace(/\n/g, "<br>");
+          div.innerHTML = formatted;
+        } else {
+          div.textContent = text;
+        }
 
         if (Array.isArray(toolsUsed) && toolsUsed.length > 0) {
           const unique = [...new Set(toolsUsed)];
