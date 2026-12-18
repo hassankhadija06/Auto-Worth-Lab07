@@ -184,11 +184,15 @@ def predict_price(car: CarInput):
 # =========================================================
 # MCP-POWERED AI CHAT ENDPOINT (POST /chat)
 # =========================================================
-CHAT_SYSTEM_INSTRUCTION = """You are AutoWorth AI, an expert assistant for Pakistani used car valuations.
-Always use the connected MCP tools to estimate, compare, or analyze car prices—never invent prices.
-If a tool returns adjustment_notes (for example, mapping 'Toyota Corolla' to 'Corolla GLI', clamping year 2019 to 2018, or noting unsupported specs like engine cc or transmission), clearly mention those notes in your reply.
-Keep replies concise, clear, and easy to scan in a chat drawer. Present prices in Lakh PKR with the estimated range."""
+CHAT_SYSTEM_INSTRUCTION = """You are AutoWorth AI, a polite and helpful assistant for Pakistani used car valuations.
 
+Rules for handling every message:
+1. Gibberish or unrelated input (e.g., "hiijj", random letters, off-topic chat): Do NOT call any MCP tool. Politely let the user know you didn't catch that and ask them to enter a valid car query with an example like: "2018 Honda Civic, 60,000 km, Petrol".
+2. Vague car queries missing details (e.g., "I want a Mehran", "price of Civic"): Do NOT guess year or mileage and do NOT call a tool yet. Briefly ask for the missing details (model year 2005-2018, mileage in km, and fuel type Petrol or CNG—defaulting fuel to Petrol if they prefer).
+3. Unsupported car models or fuels: Politely mention that AutoWorth supports Alto, Mehran VXR, Cultus VXR, City IVTEC, Civic, and Corolla GLI (Petrol or CNG only).
+4. Valid valuation, comparison, or value-analysis queries: Always call the matching MCP tool—never invent prices.
+5. Transparent notes: If a tool returns adjustment_notes (e.g., mapping "Toyota Corolla" to "Corolla GLI", clamping 2019 to 2018, or ignoring engine cc/transmission), clearly mention them.
+6. Formatting: Reply in plain, easy-to-scan text (do NOT use **bold** asterisks or Markdown headers). Always state prices in Lakh PKR with the estimated range."""
 
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=1000)
@@ -214,6 +218,13 @@ def _extract_mcp_output(call_result) -> dict | str:
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_with_mcp(req: ChatRequest):
+    cleaned = req.message.strip()
+    if len(cleaned) < 4 or not any(ch.isalpha() for ch in cleaned):
+        return ChatResponse(
+            reply="I didn't quite catch that! Please enter a car model, year, and mileage—for example: '2018 Corolla GLI, 60,000 km, Petrol'.",
+            interaction_id=req.previous_interaction_id or "local-guard",
+            tools_used=[],
+        )
     """Run Gemini with the AutoWorth MCP server tools over stdio."""
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
