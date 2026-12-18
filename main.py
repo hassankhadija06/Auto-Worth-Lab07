@@ -222,10 +222,29 @@ def _extract_mcp_output(call_result) -> dict | str:
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_with_mcp(req: ChatRequest):
-    cleaned = req.message.strip()
-    if len(cleaned) < 4 or not any(ch.isalpha() for ch in cleaned):
+    cleaned = req.message.strip().lower().rstrip("!?.")
+
+    quick_replies = {
+        "hi": "Hi! Looking to price or compare a car today? Just tell me the model, year, and mileage (e.g., '2018 Honda Civic, 60,000 km').",
+        "hey": "Hey! Tell me which car you're looking at—model, year, and mileage—and I'll give you a fair estimate.",
+        "hello": "Hello! Ask me for a car price estimate, comparison, or whether a seller's asking price is fair.",
+        "ok": "Sounds good! Let me know whenever you want to check another car.",
+        "okay": "Sounds good! Let me know whenever you want to check another car.",
+        "thanks": "You're welcome! Happy car hunting.",
+        "thank you": "You're welcome! Let me know if you want to check another car.",
+        "bye": "Goodbye! Feel free to come back anytime you need a price check.",
+    }
+
+    if cleaned in quick_replies:
         return ChatResponse(
-            reply="I didn't quite catch that! Please enter a car model, year, and mileage—for example: '2018 Corolla GLI, 60,000 km, Petrol'.",
+            reply=quick_replies[cleaned],
+            interaction_id=req.previous_interaction_id or "local-chat",
+            tools_used=[],
+        )
+
+    if len(cleaned) < 3 or not any(ch.isalpha() for ch in cleaned):
+        return ChatResponse(
+            reply="I didn't quite catch that! Try typing a car name, year, and mileage—like '2018 Corolla GLI, 60,000 km'.",
             interaction_id=req.previous_interaction_id or "local-guard",
             tools_used=[],
         )
