@@ -223,17 +223,12 @@ async def chat_with_mcp(req: ChatRequest):
         )
 
     gemini = genai.Client(api_key=api_key)
-    server_script = str(BASE_DIR / "mcp_server.py")
-    server_params = StdioServerParameters(
-        command=sys.executable,
-        args=[server_script],
-        env={**os.environ},
-    )
+    from mcp_server import mcp as autoworth_mcp
 
     tools_used: list[str] = []
 
     try:
-        async with Client(server_params) as mcp_client:
+        async with Client(autoworth_mcp) as mcp_client:
             tools_resp = await mcp_client.list_tools()
             gemini_tools = [
                 {
