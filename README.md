@@ -79,6 +79,8 @@ Most ML deployment demos stop at a plain HTML form. **AutoWorth** turns a regres
   </tr>
 </table>
 
+**AI Car Valuation Chatbot:** The website includes an MCP-powered AI chatbot that uses Gemini and AutoWorth's MCP tools to estimate prices, compare vehicles, and analyze whether a seller's asking price is fair.
+
 ---
 
 ## 🚘 3D Vehicle Showroom & Price Tiers
@@ -131,6 +133,7 @@ $$\hat{y} = 14.50 - 0.679(\text{Age}) - 0.0118(\text{KM}_k) - 0.10(\text{CNG}) +
 | **Frontend Showroom** | HTML5 · CSS3 · JS · Google `model-viewer` | Renders the 360° interactive car turntable and sends live form updates |
 | **REST API** | FastAPI · Pydantic | Validates inputs, checks service health, and formats predictions + buyer cautions |
 | **ML Inference** | `scikit-learn` · `joblib` | Runs the trained Multiple Linear Regression model (`R² = 0.90`, `MAE = 1.24 Lakh`) |
+| **AI Chatbot** | Gemini · Model Context Protocol (MCP) | Powers the website chat assistant and connects it to AutoWorth valuation tools for estimates, comparisons, and price analysis |
 ```
 
 | Component | Technology | Role |
@@ -146,6 +149,7 @@ $$\hat{y} = 14.50 - 0.679(\text{Age}) - 0.0118(\text{KM}_k) - 0.10(\text{CNG}) +
 | **Interactive Frontend** | HTML5 · CSS3 · Vanilla JS · `<model-viewer>` | Renders the 360° 3D car turntable, syncs sliders/inputs, and displays live valuations |
 | **Inference API** | FastAPI · Pydantic · `joblib` · `scikit-learn` | Validates vehicle specs, executes `car_price_model.joblib`, and computes confidence bounds |
 | **Asset Delivery** | Vercel Edge CDN (`public/`) | Streams the six `.glb` 3D vehicle models globally without inflating serverless function size |
+| **AI Chatbot** | Gemini · Model Context Protocol (MCP) | Handles conversational estimates, comparisons, and price analysis through MCP valuation tools |
 
 ---
 
