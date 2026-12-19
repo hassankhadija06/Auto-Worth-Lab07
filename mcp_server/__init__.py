@@ -1,0 +1,1 @@
+"""AutoWorth MCP server package."""

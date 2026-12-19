@@ -208,6 +208,15 @@ curl -X POST [https://auto-worth-lab07.vercel.app/predict](https://auto-worth-la
 
 ```text
 auto-worth-lab07/
+├── data/
+│   ├── car_price_model.joblib  # Serialized model and column order
+│   ├── input_schema.json       # Machine-readable prediction contract
+│   └── metadata.json           # Model card and evaluation metrics
+├── frontend/
+│   └── index.html              # Responsive showroom and predictor UI
+├── mcp_server/
+│   ├── __init__.py
+│   └── server.py               # MCP valuation tools
 ├── public/                     # 360° 3D .glb vehicle assets served via Vercel Edge CDN
 │   ├── alto.glb
 │   ├── city.glb
@@ -215,11 +224,9 @@ auto-worth-lab07/
 │   ├── corolla.glb
 │   ├── cultus.glb
 │   └── mehran.glb
-├── car_price_model.joblib      # Serialized scikit-learn LinearRegression model & column order
-├── index.html                  # Responsive split-screen UI with <model-viewer> 3D turntable
-├── input_schema.json           # Machine-readable API request & response contract
+├── scripts/
+│   └── assistant.py            # Optional terminal MCP/AI client
 ├── main.py                     # FastAPI application (/health, /options, /predict)
-├── metadata.json               # Model card, dataset provenance, and evaluation metrics
 ├── requirements.txt            # Python runtime dependencies
 ├── vercel.json                 # Serverless routing & CDN exclusion rules for public/*.glb
 └── .gitignore                  # Excludes local virtual environments and bytecode cache

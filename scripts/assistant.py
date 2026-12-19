@@ -43,7 +43,8 @@ async def run_chat():
         raise RuntimeError("Missing GEMINI_API_KEY in .env")
 
     gemini = genai.Client(api_key=api_key)
-    server_script = str(Path(__file__).resolve().parent / "mcp_server.py")
+    repo_root = Path(__file__).resolve().parent.parent
+    server_script = str(repo_root / "mcp_server" / "server.py")
 
     server_params = StdioServerParameters(
         command=sys.executable,

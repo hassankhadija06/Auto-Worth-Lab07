@@ -40,7 +40,8 @@ app.add_middleware(
 
 BASE_DIR = Path(__file__).resolve().parent
 PUBLIC_DIR = BASE_DIR / "public"
-STATIC_DIR = BASE_DIR / "static"
+FRONTEND_DIR = BASE_DIR / "frontend"
+DATA_DIR = BASE_DIR / "data"
 
 ALLOWED_MODELS = [
     "Alto",
@@ -59,7 +60,7 @@ TYPICAL_SPREAD_LAKH = 1.24
 model = None
 expected_columns = []
 try:
-    bundle = joblib.load(BASE_DIR / "car_price_model.joblib")
+    bundle = joblib.load(DATA_DIR / "car_price_model.joblib")
     model = bundle["model"]
     expected_columns = bundle["columns"]
     logger.info("Loaded car_price_model.joblib successfully (%d features).", len(expected_columns))
@@ -91,7 +92,7 @@ class PredictionResponse(BaseModel):
 
 @app.get("/")
 def serve_frontend():
-    return FileResponse(BASE_DIR / "index.html")
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.get("/health")
@@ -112,7 +113,7 @@ def health_check():
 def get_options():
     """Provide allowed form choices and numeric bounds to the frontend UI."""
     metadata = {}
-    meta_path = BASE_DIR / "metadata.json"
+    meta_path = DATA_DIR / "metadata.json"
     if meta_path.is_file():
         metadata = json.loads(meta_path.read_text(encoding="utf-8"))
 
@@ -257,7 +258,7 @@ async def chat_with_mcp(req: ChatRequest):
         )
 
     gemini = genai.Client(api_key=api_key)
-    from mcp_server import mcp as autoworth_mcp
+    from mcp_server.server import mcp as autoworth_mcp
 
     tools_used: list[str] = []
 
@@ -326,5 +327,3 @@ async def chat_with_mcp(req: ChatRequest):
 # Mount 3D model directory so /{slug}.glb works locally and on Vercel CDN
 if PUBLIC_DIR.is_dir():
     app.mount("/", StaticFiles(directory=str(PUBLIC_DIR)), name="public")
-elif STATIC_DIR.is_dir():
-    app.mount("/", StaticFiles(directory=str(STATIC_DIR)), name="static")
